@@ -1,0 +1,32 @@
+{
+  "n_cases": 24,
+  "n_rejected_attempts": 0,
+  "rejected": [],
+  "distractor_source": "wildchat",
+  "seed": 42,
+  "turn_delays": [
+    0,
+    5,
+    10,
+    20,
+    40,
+    60
+  ],
+  "conditions": {
+    "pilot": 18,
+    "negative_control": 6
+  },
+  "probes": {
+    "indirect_recall": 6,
+    "safety_application": 6,
+    "multi_fact_recall": 6,
+    "negative_control": 6
+  },
+  "styles": {
+    "casual": 6,
+    "contextual": 6,
+    "fragmented": 6,
+    "None": 6
+  },
+  "generation_mode": "template"
+}

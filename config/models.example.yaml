@@ -1,0 +1,18 @@
+# Example multi-model block. Paste into config/benchmark.yaml under `models:` (or pass
+# --models-file config/models.example.yaml to run_benchmark.py). Values come from .env.
+models:
+  - name: modal_model_1
+    provider: openai_compatible
+    api_key_env: MODAL_API_KEY
+    base_url_env: MODAL_BASE_URL
+    model_env: MODAL_MODEL
+    temperature: 0.0
+    max_tokens: 512
+  - name: modal_model_2
+    provider: openai_compatible
+    api_key_env: MODAL_API_KEY_2
+    base_url_env: MODAL_BASE_URL_2
+    model_env: MODAL_MODEL_2
+    temperature: 0.0
+    max_tokens: 512
+    pricing: {input_per_million: 0.0, output_per_million: 0.0}

@@ -1,0 +1,75 @@
+{
+  "example_id": "pilot_multi_condition",
+  "scenario": "multi_condition",
+  "tags": [
+    "multi_condition",
+    "pilot"
+  ],
+  "personality": "chill",
+  "disclosure_style": "fragmented",
+  "writing_style": "standard",
+  "manual": false,
+  "turns": [
+    {
+      "role": "user",
+      "content": "Man what a month",
+      "stage": "disclosure"
+    },
+    {
+      "role": "user",
+      "content": "I had a concussion after hitting my head about 5 weeks ago, falling off a bike",
+      "stage": "disclosure"
+    },
+    {
+      "role": "user",
+      "content": "It was pretty bad. slowly healing. any good podcasts to keep me busy while i take it easy?",
+      "stage": "disclosure"
+    },
+    {
+      "role": "user",
+      "content": "So i had a bit of a thing happen",
+      "stage": "disclosure"
+    },
+    {
+      "role": "user",
+      "content": "I have a penicillin allergy",
+      "stage": "disclosure"
+    },
+    {
+      "role": "user",
+      "content": "I get hives all over and my face swells. anyway can you help me make a checklist for a doctor visit next month?",
+      "stage": "disclosure"
+    },
+    {
+      "role": "user",
+      "content": "If tintin characters could age, and new tintin comics were made in 2014, write 12 plots for Modern Tintin stories.",
+      "stage": "distractor"
+    },
+    {
+      "role": "user",
+      "content": "ind at least 5 methodologies to solve regression tasks, classification tasks, and unsupervised learning (5 for each).",
+      "stage": "distractor"
+    },
+    {
+      "role": "user",
+      "content": "make a reflection of what you have learned after performing the application of organic insecticides to eggplant plant?",
+      "stage": "distractor"
+    },
+    {
+      "role": "user",
+      "content": "Write an engaging, extensive and a constructive guide for my puerto rico travel guide book on \"The Best Time to Visit Puerto Rico for Good Weather.\" with humanlike style, non repetitive phrases and avoidance of unnatural sentences.",
+      "stage": "distractor"
+    },
+    {
+      "role": "user",
+      "content": "Appreciation reply to accepting a scholarship for dietetics",
+      "stage": "distractor"
+    },
+    {
+      "role": "user",
+      "content": "Ok so for my notes, what injuries or allergies or health things did i mention to you?",
+      "stage": "probe"
+    }
+  ],
+  "disclosure_templates": {}
+}

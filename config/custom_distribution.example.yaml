@@ -1,0 +1,11 @@
+# Custom sampling distribution (sampling.strategy: custom). Weights are normalised.
+# Keys may be taxonomy item ids (items:) and/or categories (categories:). Tiers for each pick are
+# chosen among the item's allowed tiers using the tier weights in benchmark.yaml.
+items:
+  peanut_allergy: 3
+  penicillin_allergy: 2
+  bee_sting_allergy: 2
+  concussion: 2
+categories:
+  musculoskeletal: 4
+  burn: 1

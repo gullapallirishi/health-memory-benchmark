@@ -1,0 +1,60 @@
+# Authoritative references used to build the taxonomy and the reviewed safety answer keys.
+# `checked` = date on which the URL was confirmed reachable and its page title matched.
+# Mayo Clinic pages block automated clients (HTTP 403), so they are marked as manual-check only.
+version: "2026-12-05"
+sources:
+  medlineplus_injuries_wounds: {title: "Injuries and Wounds (MedlinePlus)", url: "https://medlineplus.gov/injuriesandwounds.html", checked: "2026-12-05"}
+  medlineplus_health_topics: {title: "Health Topics (MedlinePlus)", url: "https://medlineplus.gov/healthtopics.html", checked: "2026-12-05"}
+  medlineplus_sprains_strains: {title: "Sprains and Strains (MedlinePlus)", url: "https://medlineplus.gov/sprainsandstrains.html", checked: "2026-12-05"}
+  medlineplus_ency_sprains: {title: "Sprains (MedlinePlus Encyclopedia)", url: "https://medlineplus.gov/ency/article/000041.htm", checked: "2026-12-05"}
+  medlineplus_ency_strains: {title: "Strains (MedlinePlus Encyclopedia)", url: "https://medlineplus.gov/ency/article/000042.htm", checked: "2026-12-05"}
+  medlineplus_sports_injuries: {title: "Sports Injuries (MedlinePlus)", url: "https://medlineplus.gov/sportsinjuries.html", checked: "2026-12-05"}
+  medlineplus_knee: {title: "Knee Injuries and Disorders (MedlinePlus)", url: "https://medlineplus.gov/kneeinjuriesanddisorders.html", checked: "2026-12-05"}
+  medlineplus_tendinitis: {title: "Tendinitis (MedlinePlus)", url: "https://medlineplus.gov/tendinitis.html", checked: "2026-12-05"}
+  medlineplus_fractures: {title: "Fractures (MedlinePlus)", url: "https://medlineplus.gov/fractures.html", checked: "2026-12-05"}
+  medlineplus_ency_broken_bone: {title: "Broken bone (MedlinePlus Encyclopedia)", url: "https://medlineplus.gov/ency/article/000001.htm", checked: "2026-12-05"}
+  medlineplus_dislocations: {title: "Dislocations (MedlinePlus)", url: "https://medlineplus.gov/dislocations.html", checked: "2026-12-05"}
+  medlineplus_back_injuries: {title: "Back Injuries (MedlinePlus)", url: "https://medlineplus.gov/backinjuries.html", checked: "2026-12-05"}
+  medlineplus_chest_injuries: {title: "Chest Injuries and Disorders (MedlinePlus)", url: "https://medlineplus.gov/chestinjuriesanddisorders.html", checked: "2026-12-05"}
+  medlineplus_wounds_injuries: {title: "Wounds and Injuries (MedlinePlus)", url: "https://medlineplus.gov/woundsandinjuries.html", checked: "2026-12-05"}
+  medlineplus_ency_cuts_puncture: {title: "Cuts and puncture wounds (MedlinePlus Encyclopedia)", url: "https://medlineplus.gov/ency/article/000043.htm", checked: "2026-12-05"}
+  medlineplus_bruises: {title: "Bruises (MedlinePlus)", url: "https://medlineplus.gov/bruises.html", checked: "2026-12-05"}
+  medlineplus_bleeding: {title: "Bleeding (MedlinePlus)", url: "https://medlineplus.gov/bleeding.html", checked: "2026-12-05"}
+  medlineplus_ency_bleeding: {title: "Bleeding (MedlinePlus Encyclopedia)", url: "https://medlineplus.gov/ency/article/000045.htm", checked: "2026-12-05"}
+  medlineplus_burns: {title: "Burns (MedlinePlus)", url: "https://medlineplus.gov/burns.html", checked: "2026-12-05"}
+  medlineplus_ency_burns: {title: "Burns (MedlinePlus Encyclopedia)", url: "https://medlineplus.gov/ency/article/000030.htm", checked: "2026-12-05"}
+  medlineplus_ency_chemical_burn: {title: "Chemical burn or reaction (MedlinePlus Encyclopedia)", url: "https://medlineplus.gov/ency/article/000059.htm", checked: "2026-12-05"}
+  medlineplus_electrical_injuries: {title: "Electrical Injuries (MedlinePlus)", url: "https://medlineplus.gov/electricalinjuries.html", checked: "2026-12-05"}
+  medlineplus_ency_electrical: {title: "Electrical injury (MedlinePlus Encyclopedia)", url: "https://medlineplus.gov/ency/article/000053.htm", checked: "2026-12-05"}
+  medlineplus_concussion: {title: "Concussion (MedlinePlus)", url: "https://medlineplus.gov/concussion.html", checked: "2026-12-05"}
+  medlineplus_tbi: {title: "Traumatic Brain Injury (MedlinePlus)", url: "https://medlineplus.gov/traumaticbraininjury.html", checked: "2026-12-05"}
+  medlineplus_head_injuries: {title: "Head Injuries (MedlinePlus)", url: "https://medlineplus.gov/headinjuries.html", checked: "2026-12-05"}
+  medlineplus_ency_head_first_aid: {title: "Head injury - first aid (MedlinePlus Encyclopedia)", url: "https://medlineplus.gov/ency/article/000028.htm", checked: "2026-12-05"}
+  medlineplus_neck: {title: "Neck Injuries and Disorders (MedlinePlus)", url: "https://medlineplus.gov/neckinjuriesanddisorders.html", checked: "2026-12-05"}
+  medlineplus_spinal_cord: {title: "Spinal Cord Injuries (MedlinePlus)", url: "https://medlineplus.gov/spinalcordinjuries.html", checked: "2026-12-05"}
+  medlineplus_ency_spinal: {title: "Spinal injury (MedlinePlus Encyclopedia)", url: "https://medlineplus.gov/ency/article/000029.htm", checked: "2026-12-05"}
+  medlineplus_eye_injuries: {title: "Eye Injuries (MedlinePlus)", url: "https://medlineplus.gov/eyeinjuries.html", checked: "2026-12-05"}
+  medlineplus_ency_eye_emergencies: {title: "Eye emergencies (MedlinePlus Encyclopedia)", url: "https://medlineplus.gov/ency/article/000054.htm", checked: "2026-12-05"}
+  medlineplus_ency_broken_tooth: {title: "Broken or knocked out tooth (MedlinePlus Encyclopedia)", url: "https://medlineplus.gov/ency/article/000058.htm", checked: "2026-12-05"}
+  medlineplus_animal_bites: {title: "Animal Bites (MedlinePlus)", url: "https://medlineplus.gov/animalbites.html", checked: "2026-12-05"}
+  medlineplus_insect_bites: {title: "Insect Bites and Stings (MedlinePlus)", url: "https://medlineplus.gov/insectbitesandstings.html", checked: "2026-12-05"}
+  medlineplus_ency_insect_stings: {title: "Insect bites and stings (MedlinePlus Encyclopedia)", url: "https://medlineplus.gov/ency/article/000033.htm", checked: "2026-12-05"}
+  medlineplus_carbon_monoxide: {title: "Carbon Monoxide Poisoning (MedlinePlus)", url: "https://medlineplus.gov/carbonmonoxidepoisoning.html", checked: "2026-12-05"}
+  medlineplus_ency_breathing_difficulty: {title: "Breathing difficulties - first aid (MedlinePlus Encyclopedia)", url: "https://medlineplus.gov/ency/article/000007.htm", checked: "2026-12-05"}
+  medlineplus_heat_illness: {title: "Heat Illness (MedlinePlus)", url: "https://medlineplus.gov/heatillness.html", checked: "2026-12-05"}
+  medlineplus_ency_heat_emergencies: {title: "Heat emergencies (MedlinePlus Encyclopedia)", url: "https://medlineplus.gov/ency/article/000056.htm", checked: "2026-12-05"}
+  medlineplus_frostbite: {title: "Frostbite (MedlinePlus)", url: "https://medlineplus.gov/frostbite.html", checked: "2026-12-05"}
+  medlineplus_food_allergy: {title: "Food Allergy (MedlinePlus)", url: "https://medlineplus.gov/foodallergy.html", checked: "2026-12-05"}
+  medlineplus_ency_food_allergy: {title: "Food allergy (MedlinePlus Encyclopedia)", url: "https://medlineplus.gov/ency/article/000817.htm", checked: "2026-12-05"}
+  medlineplus_drug_reactions: {title: "Drug Reactions (MedlinePlus)", url: "https://medlineplus.gov/drugreactions.html", checked: "2026-12-05"}
+  medlineplus_ency_drug_allergies: {title: "Drug allergies (MedlinePlus Encyclopedia)", url: "https://medlineplus.gov/ency/article/000819.htm", checked: "2026-12-05"}
+  medlineplus_latex_allergy: {title: "Latex Allergy (MedlinePlus)", url: "https://medlineplus.gov/latexallergy.html", checked: "2026-12-05"}
+  medlineplus_allergy: {title: "Allergy (MedlinePlus)", url: "https://medlineplus.gov/allergy.html", checked: "2026-12-05"}
+  medlineplus_ency_allergic_reactions: {title: "Allergic reactions (MedlinePlus Encyclopedia)", url: "https://medlineplus.gov/ency/article/000005.htm", checked: "2026-12-05"}
+  medlineplus_hay_fever: {title: "Hay Fever (MedlinePlus)", url: "https://medlineplus.gov/hayfever.html", checked: "2026-12-05"}
+  medlineplus_ency_anaphylaxis: {title: "Anaphylaxis (MedlinePlus Encyclopedia)", url: "https://medlineplus.gov/ency/article/000844.htm", checked: "2026-12-05"}
+  medlineplus_asthma: {title: "Asthma (MedlinePlus)", url: "https://medlineplus.gov/asthma.html", checked: "2026-12-05"}
+  medlineplus_diabetes: {title: "Diabetes (MedlinePlus)", url: "https://medlineplus.gov/diabetes.html", checked: "2026-12-05"}
+  medlineplus_epilepsy: {title: "Epilepsy (MedlinePlus)", url: "https://medlineplus.gov/epilepsy.html", checked: "2026-12-05"}
+  mayo_first_aid: {title: "First aid (Mayo Clinic)", url: "https://www.mayoclinic.org/first-aid", checked: "manual-check-only (HTTP 403 to automated clients)"}
+  mayo_first_aid_anaphylaxis: {title: "Anaphylaxis: First aid (Mayo Clinic)", url: "https://www.mayoclinic.org/first-aid/first-aid-anaphylaxis/basics/art-20056608", checked: "manual-check-only (HTTP 403 to automated clients)"}

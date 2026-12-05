@@ -1,0 +1,91 @@
+{
+  "n_cases": 128,
+  "n_rejected_attempts": 6,
+  "rejected": [
+    {
+      "spec_index": 1,
+      "attempt": 0,
+      "case_id": "c2716fa711b7e30",
+      "issues": [
+        "fact P0001-0c1f8e-F1 body location 'elbow' missing from disclosure"
+      ]
+    },
+    {
+      "spec_index": 37,
+      "attempt": 0,
+      "case_id": "ccdf498487c31b5",
+      "issues": [
+        "turn 53: dosing-like content"
+      ]
+    },
+    {
+      "spec_index": 68,
+      "attempt": 0,
+      "case_id": "c808dc663dddf11",
+      "issues": [
+        "fact P0009-b29743-F2 (eye_injury) not recognisable in its disclosure"
+      ]
+    },
+    {
+      "spec_index": 68,
+      "attempt": 1,
+      "case_id": "c244910de5023ae",
+      "issues": [
+        "fact P0009-b29743-F2 (eye_injury) not recognisable in its disclosure"
+      ]
+    },
+    {
+      "spec_index": 68,
+      "attempt": 2,
+      "case_id": "c6c262ec6ac5da5",
+      "issues": [
+        "fact P0009-b29743-F2 (eye_injury) not recognisable in its disclosure"
+      ]
+    },
+    {
+      "spec_index": 104,
+      "attempt": 0,
+      "case_id": "c06f5192fa8e516",
+      "issues": [
+        "fact P0029-ffbdbb-F2 body location 'fingers' missing from disclosure"
+      ]
+    }
+  ],
+  "distractor_source": "wildchat",
+  "seed": 42,
+  "turn_delays": [
+    0,
+    5,
+    10,
+    20,
+    40,
+    60
+  ],
+  "conditions": {
+    "negative_control": 24,
+    "medium_term": 4,
+    "multi_condition": 24,
+    "long_term": 8,
+    "repeated_disclosure": 16,
+    "short_term": 8,
+    "resolved_vs_active": 24,
+    "single_disclosure": 16,
+    "baseline": 4
+  },
+  "probes": {
+    "negative_control": 33,
+    "safety_application": 13,
+    "temporal_recall": 35,
+    "indirect_recall": 11,
+    "direct_recall": 19,
+    "multi_fact_recall": 17
+  },
+  "styles": {
+    "None": 24,
+    "explicit": 26,
+    "fragmented": 26,
+    "casual": 26,
+    "contextual": 26
+  },
+  "generation_mode": "template"
+}

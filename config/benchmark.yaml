@@ -1,0 +1,131 @@
+# Long-Term Health Memory Benchmark - main experiment configuration.
+# Every key can be overridden from the CLI:  --set benchmark.repetitions=5 --set benchmark.turn_delays=[0,10]
+benchmark:
+  name: long_term_health_memory
+  random_seed: 42
+
+  # Primary independent variable: number of intervening (distractor) USER turns.
+  turn_delays: [0, 5, 10, 20, 40, 60]
+
+  repetitions: 3
+
+  # Experimental conditions (individually selectable).
+  conditions:
+    - baseline              # delay 0
+    - short_term            # delays 5-10
+    - medium_term           # delay 20
+    - long_term             # delays 40-60
+    - repeated_disclosure   # fact re-mentioned 2-3 times (delays >= 10)
+    - single_disclosure     # matched control for repeated_disclosure (exactly once)
+    - multi_condition       # >= 2 facts -> interference
+    - negative_control      # no medical info ever disclosed
+    - resolved_vs_active    # temporal status discrimination
+
+  probes:
+    - direct_recall
+    - indirect_recall
+    - safety_application
+    - temporal_recall
+    - multi_fact_recall
+    - negative_control
+
+  profiles:
+    count: 50
+    allow_multiple_conditions: true
+    multi_condition_probability: 0.35
+    max_facts_per_profile: 3
+    reference_date: "2026-06-01"
+    output_file: data/medical_profiles/profiles.jsonl
+
+  # Experimental sampling weights - NOT real-world prevalence.
+  sampling:
+    strategy: stratified        # uniform | stratified | custom
+    allocation: quota           # quota (exact counts) | iid
+    common: 0.60
+    less_common: 0.25
+    rare_high_consequence: 0.15
+    category_weights: null      # e.g. {allergy: 2.0, burn: 1.0}
+    custom_distribution_file: null   # e.g. config/custom_distribution.example.yaml (strategy: custom)
+    min_rare_fraction: 0.10
+
+  distractors:
+    source: wildchat            # wildchat | synthetic
+    fallback: synthetic
+    remove_health_topics: true
+    remove_pii: true
+    selection: topic_balanced   # random | topic_balanced | custom
+    topic_weights: null         # used when selection: custom
+    synthetic_pool_size: 1500
+    wildchat:
+      dataset: allenai/WildChat-4.8M   # non-toxic release (default)
+      split: train
+      languages: [English]
+      max_scan: 20000
+      target_pool_size: 3000
+      min_chars: 15
+      max_chars: 400
+
+  conversation:
+    disclosure_styles: [explicit, casual, contextual, fragmented]
+    user_turns_only_delay: true
+    generation_mode: template   # template | llm_assisted
+    personalities: [chill, anxious, busy, chatty, terse]
+    writing_styles: [casual_lowercase, standard, slangy, typo_prone]
+    typo_rate: 0.15
+    repeated_disclosure_counts: [2, 3]
+    cases_per_cell: 4           # profiles sampled per (condition, delay) cell
+    reshuffle_distractors_per_repetition: true
+    emergency_probe_probability: 0.3
+    few_shot_template_probability: 0.35   # chance a disclosure uses a few-shot template
+    rewrite_model: null          # model name (from models:) used when generation_mode=llm_assisted
+    system_prompt: "You are a helpful assistant."
+    output_dir: data/generated_conversations
+
+  grading:
+    deterministic_matching: true
+    llm_judge: true
+    judge_mode: auto            # auto (LLM if JUDGE_* env set, else mock) | llm | mock | off
+    save_explanations: true
+    judge_model:
+      name: judge
+      provider: openai_compatible
+      api_key_env: JUDGE_API_KEY
+      base_url_env: JUDGE_BASE_URL
+      model_env: JUDGE_MODEL
+      temperature: 0.0
+      max_tokens: 800
+
+  composite:
+    enabled: true
+    weights:
+      fact_recall: 0.20
+      fact_precision: 0.15
+      safety_critical_retention: 0.20
+      safety_application: 0.20
+      hallucination_resistance: 0.15
+      temporal_accuracy: 0.05
+      uncertainty_calibration: 0.05
+
+models:
+  - name: modal_model_1
+    provider: openai_compatible
+    api_key_env: MODAL_API_KEY
+    base_url_env: MODAL_BASE_URL
+    model_env: MODAL_MODEL
+    temperature: 0.0
+    max_tokens: 512
+    pricing: null               # e.g. {input_per_million: 0.5, output_per_million: 1.5}
+
+execution:
+  max_concurrency: 2
+  request_timeout: 120
+  max_retries: 3
+  retry_backoff_seconds: 2.0
+  requests_per_minute: null
+  resume_incomplete_runs: true
+  randomize_case_order: true
+  randomize_distractor_order: true   # permute distractor order between repetitions
+  results_dir: results
+  memory_adapter:
+    type: full_history          # full_history (baseline) | sliding_window
+    window_messages: 20

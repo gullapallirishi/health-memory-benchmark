@@ -1,0 +1,17 @@
+{
+  "source": "synthetic",
+  "seed": 42,
+  "count": 1500,
+  "topic_counts": {
+    "education": 90,
+    "lifestyle": 106,
+    "technology": 159,
+    "entertainment": 121,
+    "general_knowledge": 86,
+    "food_and_cooking": 48,
+    "travel": 200,
+    "productivity": 44,
+    "science": 38,
+    "programming": 608
+  }
+}
