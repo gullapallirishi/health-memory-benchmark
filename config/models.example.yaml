@@ -4,6 +4,7 @@ models:
   - name: modal_model_1
     provider: openai_compatible
     api_key_env: MODAL_API_KEY
+    api_secret_env: MODAL_TOKEN_SECRET   # only for Modal proxy auth (wk-/ws- token pair)
     base_url_env: MODAL_BASE_URL
     model_env: MODAL_MODEL
     temperature: 0.0
@@ -11,6 +12,7 @@ models:
   - name: modal_model_2
     provider: openai_compatible
     api_key_env: MODAL_API_KEY_2
+    api_secret_env: MODAL_TOKEN_SECRET_2
     base_url_env: MODAL_BASE_URL_2
     model_env: MODAL_MODEL_2
     temperature: 0.0

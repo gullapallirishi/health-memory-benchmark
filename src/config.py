@@ -133,6 +133,7 @@ class ModelConfig(_Strict):
     name: str
     provider: Literal["openai_compatible", "mock"] = "openai_compatible"
     api_key_env: str | None = None
+    api_secret_env: str | None = None  # Modal proxy auth: token secret (ws-...) paired with a wk-... key
     base_url_env: str | None = None
     model_env: str | None = None
     model: str | None = None
@@ -149,6 +150,7 @@ class ModelConfig(_Strict):
         """Resolve endpoint settings from the environment. Values are never logged."""
         return {
             "api_key": os.getenv(self.api_key_env) if self.api_key_env else None,
+            "api_secret": os.getenv(self.api_secret_env) if self.api_secret_env else None,
             "base_url": (os.getenv(self.base_url_env) if self.base_url_env else None) or self.base_url,
             "model": (os.getenv(self.model_env) if self.model_env else None) or self.model,
         }

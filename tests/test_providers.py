@@ -70,3 +70,14 @@ async def test_mock_is_deterministic_and_uses_only_messages(tax):
     a = await MockProvider("mock_strong", "strong", tax).chat(msgs)
     b = await MockProvider("mock_strong", "strong", tax).chat(msgs)
     assert a.text == b.text and "peanut" in a.text
+
+
+async def test_modal_proxy_auth_headers():
+    def h(req):
+        assert req.headers["modal-key"] == "wk-abc" and req.headers["modal-secret"] == "ws-xyz"
+        assert "authorization" not in req.headers
+        return httpx.Response(200, json=OK)
+    p = OpenAICompatibleProvider("t", "https://x.modal.run/v1", "wk-abc", "m", api_secret="ws-xyz",
+                                 transport=httpx.MockTransport(h), sleep=_nosleep)
+    assert (await p.chat([{"role": "user", "content": "hi"}])).text == "hello"
+    await p.aclose()

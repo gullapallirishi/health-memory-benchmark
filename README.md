@@ -54,6 +54,7 @@ The mock targets (`mock_strong`, `mock_weak`) only read the chat messages, the s
 1. Put the values in `.env`. Secrets are read only from the environment and are redacted from errors and logs.
    ```
    MODAL_API_KEY=...
+   MODAL_TOKEN_SECRET=...     # only if the endpoint uses Modal proxy auth: KEY=wk-..., SECRET=ws-...
    MODAL_BASE_URL=https://<your-modal-app>.modal.run/v1
    MODAL_MODEL=<model-name>
    JUDGE_API_KEY=... JUDGE_BASE_URL=... JUDGE_MODEL=...   # optional independent judge

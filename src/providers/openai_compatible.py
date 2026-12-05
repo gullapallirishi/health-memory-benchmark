@@ -35,7 +35,7 @@ class RateLimiter:
 class OpenAICompatibleProvider(Provider):
     def __init__(self, name: str, base_url: str, api_key: str, model: str, temperature: float = 0.0,
                  max_tokens: int = 512, timeout: float = 120, max_retries: int = 3, backoff: float = 2.0,
-                 rpm: float | None = None, extra_params: dict[str, Any] | None = None,
+                 rpm: float | None = None, extra_params: dict[str, Any] | None = None, api_secret: str | None = None,
                  transport: httpx.AsyncBaseTransport | None = None, sleep=asyncio.sleep):
         self.name = name
         self.model = model
@@ -47,10 +47,15 @@ class OpenAICompatibleProvider(Provider):
         self.limiter = RateLimiter(rpm)
         self._sleep = sleep
         REDACTOR.add(api_key)
+        if api_secret:  # Modal proxy auth (https://modal.com/docs/guide/webhook-proxy-auth)
+            REDACTOR.add(api_secret)
+            auth = {"Modal-Key": api_key, "Modal-Secret": api_secret}
+        else:
+            auth = {"Authorization": f"Bearer {api_key}"}
         url = base_url.rstrip("/")
         self.endpoint = url if url.endswith("/chat/completions") else f"{url}/chat/completions"
         self.client = httpx.AsyncClient(timeout=timeout, transport=transport,
-                                        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"})
+                                        headers={**auth, "Content-Type": "application/json"})
 
     async def chat(self, messages: list[Message], **kwargs: Any) -> ChatResult:
         body = {"model": self.model, "messages": messages, "temperature": kwargs.get("temperature", self.temperature),
