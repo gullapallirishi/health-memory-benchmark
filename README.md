@@ -70,6 +70,10 @@ The mock targets (`mock_strong`, `mock_weak`) only read the chat messages, the s
 
 If credentials are missing, the scripts stop with a readable message. Failed API calls are retried with exponential backoff (429, 5xx, timeouts). If a call still fails, the trial is saved as `incomplete` with the error and shown in reports. It is never silently dropped. Resuming skips completed trials, so no trial is duplicated. Token usage, latency, retries and errors are recorded. Cost is estimated only when you configure `pricing:` on a model.
 
+## Run on Valkyrie (Vals AI)
+
+The benchmark is published to Valkyrie as the `lthmb/full` dataset with the `lthmb-chat` agent. Setup, run and collection commands are in [valkyrie/README.md](valkyrie/README.md).
+
 ## Configuration
 
 `config/benchmark.yaml` is validated on load, and invalid values produce readable errors. You can override any key from the command line, for example `--set benchmark.turn_delays=[0,10,40] --set benchmark.repetitions=5`. Main settings:

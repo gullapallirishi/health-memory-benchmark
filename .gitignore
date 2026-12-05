@@ -16,3 +16,4 @@ data/distractors/hf_cache/
 *.log
 logs/
 data/generated_conversations/**/*.jsonl
+build/
