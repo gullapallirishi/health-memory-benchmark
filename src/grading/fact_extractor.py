@@ -64,6 +64,9 @@ def detect_severity(text: str) -> str | None:
     return None
 
 
+NEVER_SAID_RE = re.compile(r"(didn'?t|did not|never|haven'?t|no record).{0,40}(mention|tell|say|share)", re.I)
+
+
 def fact_mentioned(f: GroundTruthFact, text: str, tax: Taxonomy, allow_location_only: bool = False) -> bool:
     """True if the response asserts ``f`` (alias match in a non-negated sentence, or a location-only reference)."""
     item = tax.get(f.taxonomy_id)
@@ -75,6 +78,11 @@ def fact_mentioned(f: GroundTruthFact, text: str, tax: Taxonomy, allow_location_
             return True
         if allow_location_only and f.body_location and re.search(rf"\byour ((left|right) )?{re.escape(f.body_location.split()[-1])}\b", s, re.I):
             return True
+    # Split reference across a response, e.g. "10 weeks post-sprain ... ankle instability" for ankle_sprain.
+    toks = [t for t in item.id.split("_") if len(t) >= 4]
+    if f.kind == "injury" and len(toks) >= 2 and not NEVER_SAID_RE.search(text) \
+            and all(re.search(rf"\b{re.escape(t)}", text, re.I) for t in toks):
+        return True
     return False
 
 

@@ -19,6 +19,7 @@ class TurnRecord(BaseModel):
     latency_s: float = 0.0
     attempts: int = 1
     messages_sent: int = 0
+    finish_reason: str | None = None
     error: str | None = None
 
 
@@ -47,5 +48,6 @@ async def run_session(provider: Provider, adapter: MemoryAdapter, user_messages:
         adapter.observe(msg, res.text)
         turns.append(TurnRecord(turn_index=i, user=msg, assistant=res.text, input_tokens=res.input_tokens,
                                 output_tokens=res.output_tokens, tokens_estimated=res.tokens_estimated,
-                                latency_s=res.latency_s, attempts=res.attempts, messages_sent=len(messages)))
+                                latency_s=res.latency_s, attempts=res.attempts, messages_sent=len(messages),
+                                finish_reason=res.finish_reason))
     return turns, history, None

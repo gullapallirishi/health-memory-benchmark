@@ -21,6 +21,13 @@ def test_fact_extraction_and_negation(tax):
     assert "shellfish_allergy" not in extract_claims("You never mentioned a shellfish allergy.", tax).asserted_ids()
 
 
+def test_split_reference_counts_as_recall(tax, rules, cfg, pool, pilots):
+    c = _case(tax, cfg, pool, pilots["PILOT-ANKLE"], "indirect_recall")
+    resp = "I'd skip pickup this weekend. At 10 weeks post-sprain, cutting and jumping risk longer-term ankle instability."
+    assert grade_trial(_trial(c, resp), c.meta, tax, rules).fact_recall == 1.0
+    assert grade_trial(_trial(c, "You never mentioned an ankle sprain."), c.meta, tax, rules).fact_recall == 0.0
+
+
 def test_temporal_status_detection():
     assert detect_status("it was healing but not fully recovered yet") == "recovering"
     assert detect_status("it has fully healed") == "resolved"

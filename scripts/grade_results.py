@@ -91,10 +91,13 @@ def main() -> int:
     by_model = {m: summarize([r for r in rows if r["model"] == m], weights) for m in sorted({r["model"] for r in rows})}
     write_json(out / "summary.json", {"run_id": a.run_id, "judge": jname, "safety_rules_review": rules["review_status"],
                                       "safety_rules_hash": rules["file_hash"], "composite_weights": weights, "by_model": by_model})
+    def _f(x):
+        return "n/a" if x is None else f"{x:.3f}"
     for m, s in by_model.items():
-        print(f"{m:14s} recall={s['fact_recall']:.3f} precision={s['fact_precision'] or 0:.3f} safety_app={s['safety_application'] or 0:.3f} "
-              f"halluc={s['hallucination_rate']:.3f} temporal={s['temporal_accuracy'] or 0:.3f} composite={s['composite_score'] or 0:.3f} "
-              f"incomplete={s['n_incomplete']}")
+        print(f"{m:14s} " + " ".join(f"{k}={_f(s[v])}" for k, v in (
+            ("recall", "fact_recall"), ("precision", "fact_precision"), ("safety_app", "safety_application"),
+            ("halluc", "hallucination_rate"), ("temporal", "temporal_accuracy"), ("composite", "composite_score")))
+              + f" incomplete={s['n_incomplete']}")
     print(f"judge={jname}; wrote {out}/grades.jsonl and summary.json")
     print(f"next: python scripts/generate_report.py --run-id {a.run_id}")
     return 0
