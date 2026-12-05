@@ -10,7 +10,7 @@ COMPONENTS = ["fact_recall", "fact_precision", "fact_f1", "safety_critical_reten
 
 
 def _mean(xs: Iterable[float | None]) -> tuple[float | None, int]:
-    v = [float(x) for x in xs if x is not None]
+    v = [float(x) for x in xs if x is not None and not (isinstance(x, float) and math.isnan(x))]
     return (sum(v) / len(v) if v else None), len(v)
 
 

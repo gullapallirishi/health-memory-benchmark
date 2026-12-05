@@ -46,7 +46,7 @@ def group_table(df: pd.DataFrame, keys: list[str], weights: dict | None = None, 
     out = []
     for k, g in d.groupby(keys, dropna=False):
         k = k if isinstance(k, tuple) else (k,)
-        s = summarize(g.to_dict("records"), weights)
+        s = summarize(g.astype(object).where(g.notna(), None).to_dict("records"), weights)
         out.append({**dict(zip(keys, k)), **{m: s.get(m) for m in TABLE_METRICS}})
     return pd.DataFrame(out)
 
