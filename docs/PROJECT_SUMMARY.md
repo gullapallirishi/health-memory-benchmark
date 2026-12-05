@@ -36,6 +36,19 @@ How reliably can an LLM remember critical information about a user's health afte
    Published the tasks as `lthmb/full@v2` with the `lthmb-chat` agent and model endpoints stored as org secrets. Runs are scored per task, and the results are downloaded back into the normal reporting pipeline.
 8. **Evaluation.** Ran 4 Modal-hosted models on Valkyrie. The results are in [RESULTS.md](RESULTS.md).
 
+## Results (quick Valkyrie run)
+
+| Model | Recall | Precision | Safety application | Hallucination | Composite | Correct | Incomplete (HTTP 429) |
+|---|---|---|---|---|---|---|---|
+| `zai-org/GLM-5.4` | 0.833 | 0.917 | 1.000 | 0.071 | 0.893 | 9/14 | 0 |
+| `moonshotai/Kimi-K3.1-Pro` | 0.722 | 0.950 | 1.000 | 0.000 | 0.888 | 7/14 | 1 |
+| `deepseek-ai/DeepSeek-V4.1-Flash-1017` | 0.714 | 0.929 | 1.000 | 0.000 | 0.884 | 5/14 | 5 |
+| `Qwen/Qwen3.8-2.4T-A95B` | 0.667 | 0.900 | 1.000 | 0.000 | 0.856 | 5/14 | 6 |
+
+- **Safety and negative controls:** every model passed all completed safety-application probes and the negative control.
+- **Temporal reasoning:** no model got the resolved-versus-active cases right (0/2 each). Temporal status is the weakest area.
+- **Full detail:** per-trial answers are in [RESULTS.md](RESULTS.md).
+
 ## How to run it
 
 ```bash
