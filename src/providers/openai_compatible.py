@@ -7,6 +7,7 @@ import time
 from typing import Any
 
 import httpx
+from urllib.parse import urlparse
 
 from src.providers.base import ChatResult, Message, Provider, ProviderError
 from src.utils import REDACTOR, approx_tokens
@@ -53,6 +54,8 @@ class OpenAICompatibleProvider(Provider):
         else:
             auth = {"Authorization": f"Bearer {api_key}"}
         url = base_url.rstrip("/")
+        if not url.endswith("/chat/completions") and not urlparse(url).path.strip("/"):
+            url += "/v1"  # bare host (e.g. a Modal URL) -> OpenAI-style routes live under /v1
         self.endpoint = url if url.endswith("/chat/completions") else f"{url}/chat/completions"
         self.client = httpx.AsyncClient(timeout=timeout, transport=transport,
                                         headers={**auth, "Content-Type": "application/json"})

@@ -55,7 +55,7 @@ The mock targets (`mock_strong`, `mock_weak`) only read the chat messages, the s
    ```
    MODAL_API_KEY=...
    MODAL_TOKEN_SECRET=...     # only if the endpoint uses Modal proxy auth: KEY=wk-..., SECRET=ws-...
-   MODAL_BASE_URL=https://<your-modal-app>.modal.run/v1
+   MODAL_BASE_URL=https://<your-modal-app>.modal.run/v1   # a bare host gets /v1 added automatically
    MODAL_MODEL=<model-name>
    JUDGE_API_KEY=... JUDGE_BASE_URL=... JUDGE_MODEL=...   # optional independent judge
    ```

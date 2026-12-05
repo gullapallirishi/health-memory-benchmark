@@ -81,3 +81,11 @@ async def test_modal_proxy_auth_headers():
                                  transport=httpx.MockTransport(h), sleep=_nosleep)
     assert (await p.chat([{"role": "user", "content": "hi"}])).text == "hello"
     await p.aclose()
+
+
+def test_endpoint_url_normalisation():
+    mk = lambda u: OpenAICompatibleProvider("t", u, "k", "m").endpoint
+    assert mk("https://x--ep.modal.direct") == "https://x--ep.modal.direct/v1/chat/completions"
+    assert mk("https://x--ep.modal.direct/") == "https://x--ep.modal.direct/v1/chat/completions"
+    assert mk("https://api.example.com/v1") == "https://api.example.com/v1/chat/completions"
+    assert mk("https://h/custom/v2/chat/completions") == "https://h/custom/v2/chat/completions"
