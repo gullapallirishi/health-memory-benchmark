@@ -33,7 +33,7 @@ Two things are deliberately **out of scope**:
 | Grading | `src/grading/` | Deterministic fact matcher, temporal and severity checks, false-memory detection, YAML safety grader, optional LLM judge |
 | Analytics | `src/analytics/`, `src/dashboard/app.py` | HTML/CSV/JSON/JSONL reports, Streamlit dashboard |
 | Valkyrie integration | `valkyrie/` | Hosted Harbor dataset, packaged agent, sandboxed verifier, metric, result collectors |
-| Tests | `tests/` | 44 pytest tests + an end-to-end mock run, plus a 13-example hand-labelled grader agreement set |
+| Tests | `tests/` | 45 pytest tests (including a full end-to-end mock run), plus a 13-example hand-labelled grader agreement set |
 
 ---
 
